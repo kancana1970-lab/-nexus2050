@@ -1,0 +1,10 @@
+# NEXUS 2050 — Project Rules
+## Tech
+- Flutter 3.24+ / Dart 3.5+
+- State management: Provider
+- Material 3, dark theme, neon accents (#00F5FF, #FF00E6)
+## Rules
+- NEVER delete files without asking
+- ALWAYS run `flutter pub get` after adding packages
+- After each phase: run `flutter analyze` and fix errors
+- Use mock data only (no real API until Phase 5)
