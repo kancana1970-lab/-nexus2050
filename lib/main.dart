@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:nexus2050/screens/notice_board_screen.dart';
+import 'package:nexus2050/screens/main_shell.dart';
 import 'package:nexus2050/theme/app_theme.dart';
 
 void main() {
@@ -14,7 +14,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'NEXUS 2050',
       theme: appTheme,
-      home: const NoticeBoardScreen(),
+      home: const MainShell(),
     );
   }
 }

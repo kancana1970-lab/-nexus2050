@@ -119,7 +119,7 @@ class _ScannerScreenState extends State<ScannerScreen> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('Total: ${_formatPrice(totalPrice)},
+                    Text('Total: ${_formatPrice(totalPrice)}',
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         color: AppColors.neonCyan,
                         fontWeight: FontWeight.bold,
@@ -202,7 +202,7 @@ class _ScannerScreenState extends State<ScannerScreen> {
             ],
           ),
           const SizedBox(height: 12),
-          Text('${_formatPrice(totalPrice)},
+          Text(_formatPrice(totalPrice),
             style: Theme.of(context).textTheme.displayMedium?.copyWith(
               color: AppColors.neonCyan,
               fontWeight: FontWeight.bold,
