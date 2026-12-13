@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:nexus2050/screens/calculator_screen.dart';
+import 'package:nexus2050/screens/notice_board_screen.dart';
 import 'package:nexus2050/screens/profile_screen.dart';
 import 'package:nexus2050/screens/scanner_screen.dart';
 import 'package:nexus2050/screens/showroom_screen.dart';
@@ -13,10 +14,28 @@ class MainShell extends StatefulWidget {
 
 class _MainShellState extends State<MainShell> {
   int _selectedIndex = 0;
+
+  Widget bodyForIndex(int index) {
+    switch (_selectedIndex) {
+      case 0:
+        return NoticeBoardScreen();
+      case 1:
+        return ScannerScreen();
+      case 2:
+        return CalculatorScreen();
+      case 3:
+        return ShowroomScreen();
+      case 4:
+        return ProfileScreen();
+      default:
+        return NoticeBoardScreen();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: _buildBody(_selectedIndex),
+      body: bodyForIndex(_selectedIndex),
       bottomNavigationBar: BottomNavigationBar(
         items: const [
           BottomNavigationBarItem(
@@ -52,21 +71,5 @@ class _MainShellState extends State<MainShell> {
         type: BottomNavigationBarType.fixed,
       ),
     );
-
-    Widget _bodyForIndex(int index) {
-      switch (_selectedIndex) {
-        case 0:
-          return NoticeBoardScreen();
-      case 1:
-        return ScannerScreen();
-      case 2:
-        return CalculatorScreen();
-      case 3:
-        return ShowroomScreen();
-      case 4:
-        return ProfileScreen();
-      default:
-        return NoticeBoardScreen();
-    }
   }
 }

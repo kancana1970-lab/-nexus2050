@@ -1,7 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:material_ui/material_ui.dart' as material_ui;
-import 'package:intl/intl.dart';
-import 'package:nexus2050/models/product_model.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nexus2050/services/product_service.dart';
 import 'package:nexus2050/theme/app_colors.dart';
 
@@ -35,7 +32,6 @@ class _ShowroomScreenState extends State<ShowroomScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Image Carousel
             const Text(
               'Featured Products',
               style: TextStyle(
@@ -47,7 +43,7 @@ class _ShowroomScreenState extends State<ShowroomScreen> {
             const SizedBox(height: 20),
             SizedBox(
               height: 200,
-              child: PageView(
+              child: PageView.builder(
                 controller: _pageController,
                 itemCount: 3,
                 itemBuilder: (context, index) {
@@ -69,7 +65,7 @@ class _ShowroomScreenState extends State<ShowroomScreen> {
                         ],
                       ),
                     ),
-                    ClipRRect(
+                    child: ClipRRect(
                       borderRadius: BorderRadius.circular(20),
                       child: Image.network(
                         'https://picsum.photos/800/400',
@@ -82,7 +78,6 @@ class _ShowroomScreenState extends State<ShowroomScreen> {
                 }),
               ),
             const SizedBox(height: 30),
-            // Featured Videos section
             const Text(
               'Featured Videos',
               style: TextStyle(
@@ -92,7 +87,6 @@ class _ShowroomScreenState extends State<ShowroomScreen> {
               ),
             ),
             const SizedBox(height: 20),
-            // Trending Products grid
             const Text(
               'Trending Products',
               style: TextStyle(
@@ -102,7 +96,6 @@ class _ShowroomScreenState extends State<ShowroomScreen> {
               ),
             ),
             const SizedBox(height: 20),
-            // Grid of products
             GridView.builder(
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 3,
@@ -114,10 +107,12 @@ class _ShowroomScreenState extends State<ShowroomScreen> {
                 final product = _productService.products[index];
                 return Card(
                   color: AppColors.darkSurface.withValues(alpha: 0.6),
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(
-                    color: AppColors.neonCyan.withValues(alpha: 0.3),
-                    width: 1,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                    side: BorderSide(
+                      color: AppColors.neonCyan.withValues(alpha: 0.3),
+                      width: 1,
+                    ),
                   ),
                   child: Padding(
                     padding: const EdgeInsets.all(16),
@@ -142,12 +137,11 @@ class _ShowroomScreenState extends State<ShowroomScreen> {
                       ],
                     ),
                   ),
-                ),
-              ),
-            ),
-          ],
+                );
+              }),
+            ],
+          ),
         ),
-      ),
-    );
+      );
   }
 }
